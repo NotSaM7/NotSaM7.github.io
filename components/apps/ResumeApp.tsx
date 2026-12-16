@@ -151,7 +151,9 @@ export const ResumeApp: React.FC = () => {
               <span>Projects</span>
             </h2>
             <div className="space-y-4">
-              {projects.map((proj) => (
+              {projects
+                .filter((proj) => proj.showInResume !== false)
+                .map((proj) => (
                 <div key={proj.id} className="space-y-1.5">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                     <div className="flex items-baseline gap-2 flex-wrap">

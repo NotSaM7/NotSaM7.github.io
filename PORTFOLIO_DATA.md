@@ -23,7 +23,7 @@ I build products of value to the end-users. I typically start with a practical p
 
 I like to call it vibe coding; building applications using AI-assisted development while understanding the internals, the architectural decisions, the APIs, implementations, edge cases, constraints, and limitations. The AI helps with faster prototyping, but I get to understand what I build.
 
-My interests lie in the intersection of software, AI, and quantitative systems. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.
+My interests lie in the intersection of software, AI, and quantitative systems. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, an SLM-powered used car discovery engine, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.
 
 Debugging is as interesting as building for me; I am always looking to simplify a system, optimize a process, and automate a mundane task that can be turned into a product.
 
@@ -36,22 +36,30 @@ Debugging is as interesting as building for me; I am always looking to simplify 
 ### 1. Quant Trading App (June 2026)
 - **Live Demo**: https://quant-trading-zeta.vercel.app/
 - **GitHub**: https://github.com/NotSaM7/quant_trading
-- **Tech Stack**: React, TypeScript, Python, FastAPI, PostgreSQL (pgvector / Supabase), LangGraph, Gemini API, SQLAlchemy, Pandas, NumPy
+- **Tech Stack**: Python, FastAPI, PostgreSQL (Supabase, pgvector), LangGraph, Gemini API, SQLAlchemy, Pandas, NumPy, React, TypeScript
 - **Key Points**:
-  - Architected an episodic strategy memory RAG pipeline utilizing Supabase pgvector (HNSW cosine search) and Gemini 768-dim embeddings; classified market conditions into 6 regimes to retrieve analogous trade episodes and flag false breakout traps (<40% win rate).
-  - Built an autonomous LLM research agent via LangGraph (ReAct framework) orchestrating 6 specialized financial tools (pricing, technicals, peer momentum, news sentiment, backtesting, vector memory) to produce cited BUY/HOLD/SELL trade theses in ~30s.
-  - Engineered a parallel stock-screening engine processing 134 NSE-listed equities via a multi-threaded worker pool, computing real-time SMA, RSI, and ATR technical indicators to rank momentum candidates in under 2 seconds per scan pass.
-  - Developed a multi-tenant FastAPI backend with Supabase PostgreSQL, JWT auth, and row-level data isolation; integrated an automated 3% stop-loss liquidation engine and a historical backtesting pipeline (Sharpe ratio, max drawdown, win rate).
+  - Built a LangGraph ReAct agent that combines pricing, technical indicators, peer momentum, news sentiment, backtesting, and trade history to produce cited BUY/HOLD/SELL analyses in ~30 seconds.
+  - Developed a RAG pipeline using Gemini’s 768-dimensional embeddings and HNSW cosine search in pgvector to retrieve similar trades across six market regimes and flag breakout setups with historical win rates below 40%.
+  - Reduced full-universe scan time by ~10× using a 10-worker thread pool to screen 134 NSE-listed stocks and rank momentum candidates using SMA, RSI, and ATR.
+  - Built a multi-tenant FastAPI backend with JWT authentication and row-level data isolation. Implemented per-account take-profit checks every 10 seconds during NSE market hours, 2×ATR trailing stops, and backtests that report Sharpe ratio, maximum drawdown, and win rate.
 
-### 2. Expense Tracker via WhatsApp (August 2026)
+### 2. Expense Tracker via WhatsApp (November 2026)
 - **GitHub**: https://github.com/NotSaM7/expense-tracker-via-whatsapp
-- **Tech Stack**: TypeScript, React, Node.js, Meta Cloud API, Gemini AI, PostgreSQL (Supabase), Vercel
+- **Tech Stack**: TypeScript, React, Node.js, Meta Cloud API, Gemini AI, Google Apps Script, PostgreSQL (Supabase), Vercel
 - **Key Points**:
-  - Built a conversational financial tracking agent integrating Meta Cloud API (WhatsApp Webhooks) and Gemini AI to parse unstructured natural-language inputs (e.g., "rs 247 debit food") and execute zero-friction transaction logging.
-  - Designed a multi-bucket balance tracking architecture (bank accounts, liquid cash, custom funds) featuring auto-resetting monthly budget thresholds and an automated start-of-month salary-confirmation reconciliation workflow.
-  - Developed a full-stack financial dashboard in React and TypeScript with a Node.js/Supabase backend, supporting real-time transaction auditing, bucket lifecycle operations (add/edit/delete), and historical debit/credit visualizations.
+  - Built a personal-use conversational expense tracker integrating Meta Cloud API (WhatsApp Webhooks, raw-body signature verification) and Gemini AI to parse natural-language inputs (e.g., "rs 247 debit food") for zero-friction logging.
+  - Engineered an automated Gmail bank & UPI alert importer using Google Apps Script (5-min polling, DMARC verification) to ingest IDFC and HDFC RuPay Credit Card alerts into Supabase RPCs with instant WhatsApp confirmations.
+  - Developed an access-key-protected React & TypeScript dashboard with a Node.js/Supabase backend, supporting multi-bucket balance tracking, auto-resetting monthly budgets, transaction auditing, and debit/credit visualizations.
 
-### 3. Stock Trading Simulation Game (April 2026)
+### 3. Cars24 SLM Discovery Engine (November 2026)
+- **Live Demo**: https://cars24slm.vercel.app/
+- **GitHub**: https://github.com/NotSaM7/cars24-SLM
+- **Tech Stack**: Python, FastAPI, Groq API (SLM), SQLite, Pydantic, Streamlit, Vercel
+- **Key Points**:
+  - Built an SLM-powered used car discovery engine integrating Groq cloud inference with a local rule-based fallback to parse unstructured buyer queries (budget, city, tenure, and prioritized features) across 516 real Cars24 listings.
+  - Engineered a Delhi-NCR regulatory & resale analytics pipeline enforcing NGT 10-year diesel and 15-year petrol statutory caps, compound depreciation forecasting, and 140-point inspection summaries via FastAPI and Vercel.
+
+### 4. Stock Trading Simulation Game (April 2026) *(Portfolio Showcase)*
 - **GitHub**: https://github.com/NotSaM7/stock_sim
 - **Tech Stack**: Python, FastAPI, React, TypeScript, Vite, Material UI, yfinance
 - **Key Points**:

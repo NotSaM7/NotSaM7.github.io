@@ -36,7 +36,7 @@ export const AboutMeApp: React.FC = () => {
           </p>
 
           <p className="text-neutral-300">
-            My interests lie in the intersection of <strong className="text-white font-semibold">software, AI, and quantitative systems</strong>. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.
+            My interests lie in the intersection of <strong className="text-white font-semibold">software, AI, and quantitative systems</strong>. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, an SLM-powered used car discovery engine, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.
           </p>
 
           <p className="text-neutral-300">

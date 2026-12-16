@@ -9,6 +9,7 @@ export interface ProjectItem {
   liveUrl?: string;
   githubUrl: string;
   icon: string;
+  showInResume?: boolean;
 }
 
 export interface SkillCategory {
@@ -108,7 +109,7 @@ export const PORTFOLIO_DATA = {
     lead: 'I build products of value to the end-users. I typically start with a practical problem in mind and iterate towards the simplest possible solution that can be shipped as a product.',
     paragraphs: [
       'I like to call it vibe coding; building applications using AI-assisted development while understanding the internals, the architectural decisions, the APIs, implementations, edge cases, constraints, and limitations. The AI helps with faster prototyping, but I get to understand what I build.',
-      'My interests lie in the intersection of software, AI, and quantitative systems. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.',
+      'My interests lie in the intersection of software, AI, and quantitative systems. I have built an autonomous AI research agent for quantitative trading, a WhatsApp-based personal expense tracker, an SLM-powered used car discovery engine, and a paper-trading platform for NSE. Most of my learning comes from first principles and implementing my own understanding of a concept.',
       'Debugging is as interesting as building for me; I am always looking to simplify a system, optimize a process, and automate a mundane task that can be turned into a product.'
     ],
     creed: 'I build to learn and learn to build. I believe in shipping over thinking.',
@@ -199,13 +200,13 @@ export const PORTFOLIO_DATA = {
       title: 'Quant Trading App',
       year: 'June 2026',
       category: 'Quantitative Finance & Agentic Systems',
-      description: 'A quantitative trading platform featuring an episodic strategy memory RAG pipeline with Supabase pgvector and Gemini embeddings, an autonomous LangGraph ReAct agent with 6 financial tools, parallel NSE screening across 134 stocks, and an automated stop-loss / backtesting engine.',
-      techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL (pgvector / Supabase)', 'LangGraph', 'Gemini API', 'SQLAlchemy', 'Pandas', 'NumPy'],
+      description: 'A quantitative trading platform featuring an episodic strategy memory RAG pipeline with Supabase pgvector and Gemini embeddings, an autonomous LangGraph ReAct agent with 6 financial tools, parallel NSE screening across 134 stocks, per-account NSE market-hours auto-trading (10s take-profit checks & 60s scans), and a 2×ATR14 trailing stop / backtesting engine.',
+      techStack: ['Python', 'FastAPI', 'PostgreSQL (Supabase, pgvector)', 'LangGraph', 'Gemini API', 'SQLAlchemy', 'Pandas', 'NumPy', 'React', 'TypeScript'],
       features: [
-        'Architected an episodic strategy memory RAG pipeline utilizing Supabase pgvector (HNSW cosine search) and Gemini 768-dim embeddings; classified market conditions into 6 regimes to retrieve analogous trade episodes and flag false breakout traps (<40% win rate).',
-        'Built an autonomous LLM research agent via LangGraph (ReAct framework) orchestrating 6 specialized financial tools (pricing, technicals, peer momentum, news sentiment, backtesting, vector memory) to produce cited BUY/HOLD/SELL trade theses in ~30s.',
-        'Engineered a parallel stock-screening engine processing 134 NSE-listed equities via a multi-threaded worker pool, computing real-time SMA, RSI, and ATR technical indicators to rank momentum candidates in under 2 seconds per scan pass.',
-        'Developed a multi-tenant FastAPI backend with Supabase PostgreSQL, JWT auth, and row-level data isolation; integrated an automated 3% stop-loss liquidation engine and a historical backtesting pipeline (Sharpe ratio, max drawdown, win rate).'
+        'Built a LangGraph ReAct agent that combines pricing, technical indicators, peer momentum, news sentiment, backtesting, and trade history to produce cited BUY/HOLD/SELL analyses in ~30 seconds.',
+        'Developed a RAG pipeline using Gemini’s 768-dimensional embeddings and HNSW cosine search in pgvector to retrieve similar trades across six market regimes and flag breakout setups with historical win rates below 40%.',
+        'Reduced full-universe scan time by ~10× using a 10-worker thread pool to screen 134 NSE-listed stocks and rank momentum candidates using SMA, RSI, and ATR.',
+        'Built a multi-tenant FastAPI backend with JWT authentication and row-level data isolation. Implemented per-account take-profit checks every 10 seconds during NSE market hours, 2×ATR trailing stops, and backtests that report Sharpe ratio, maximum drawdown, and win rate.'
       ],
       liveUrl: 'https://quant-trading-zeta.vercel.app/',
       githubUrl: 'https://github.com/NotSaM7/quant_trading',
@@ -214,17 +215,32 @@ export const PORTFOLIO_DATA = {
     {
       id: 'whatsapp-expense',
       title: 'Expense Tracker via WhatsApp',
-      year: 'August 2026',
+      year: 'November 2026',
       category: 'Conversational NLP & Financial Systems',
-      description: 'A zero-friction personal finance system integrating Meta Cloud API (WhatsApp Webhooks) and Gemini AI to log unstructured natural-language expenses into a multi-bucket balance tracking architecture.',
-      techStack: ['TypeScript', 'React', 'Node.js', 'Meta Cloud API', 'Gemini AI', 'PostgreSQL (Supabase)', 'Vercel'],
+      description: 'A zero-friction personal finance system integrating Meta Cloud API (WhatsApp Webhooks), Gemini AI, and automated Gmail bank/UPI alert ingestion via Google Apps Script into a multi-bucket Supabase architecture.',
+      techStack: ['TypeScript', 'React', 'Node.js', 'Meta Cloud API', 'Gemini AI', 'Google Apps Script', 'PostgreSQL (Supabase)', 'Vercel'],
       features: [
-        'Built a conversational financial tracking agent integrating Meta Cloud API (WhatsApp Webhooks) and Gemini AI to parse unstructured natural-language inputs (e.g., "rs 247 debit food") and execute zero-friction transaction logging.',
-        'Designed a multi-bucket balance tracking architecture (bank accounts, liquid cash, custom funds) featuring auto-resetting monthly budget thresholds and an automated start-of-month salary-confirmation reconciliation workflow.',
-        'Developed a full-stack financial dashboard in React and TypeScript with a Node.js/Supabase backend, supporting real-time transaction auditing, bucket lifecycle operations (add/edit/delete), and historical debit/credit visualizations.'
+        'Built a personal-use conversational expense tracker integrating Meta Cloud API (WhatsApp Webhooks, raw-body signature verification) and Gemini AI to parse natural-language inputs (e.g., "rs 247 debit food") for zero-friction logging.',
+        'Engineered an automated Gmail bank & UPI alert importer using Google Apps Script (5-min polling, DMARC verification) to ingest IDFC and HDFC RuPay Credit Card alerts into Supabase RPCs with instant WhatsApp confirmations.',
+        'Developed an access-key-protected React & TypeScript dashboard with a Node.js/Supabase backend, supporting multi-bucket balance tracking, auto-resetting monthly budgets, transaction auditing, and debit/credit visualizations.'
       ],
       githubUrl: 'https://github.com/NotSaM7/expense-tracker-via-whatsapp',
       icon: 'MessageSquare'
+    },
+    {
+      id: 'cars24-slm',
+      title: 'Cars24 SLM Discovery Engine',
+      year: 'November 2026',
+      category: 'Domain-Grounded SLM & Regulatory Analytics',
+      description: 'An SLM-powered used car discovery engine integrating Groq cloud inference with a local rule-based fallback, Delhi-NCR NGT statutory age checks, compound depreciation forecasting, and 140-point inspection summaries across 516 real Cars24 listings.',
+      techStack: ['Python', 'FastAPI', 'Groq API (SLM)', 'SQLite', 'Pydantic', 'Streamlit', 'Vercel'],
+      features: [
+        'Built an SLM-powered used car discovery engine integrating Groq cloud inference with a local rule-based fallback to parse unstructured buyer queries (budget, city, tenure, and prioritized features) across 516 real Cars24 listings.',
+        'Engineered a Delhi-NCR regulatory & resale analytics pipeline enforcing NGT 10-year diesel and 15-year petrol statutory caps, compound depreciation forecasting, and 140-point inspection summaries via FastAPI and Vercel.'
+      ],
+      liveUrl: 'https://cars24slm.vercel.app/',
+      githubUrl: 'https://github.com/NotSaM7/cars24-SLM',
+      icon: 'Car'
     },
     {
       id: 'stock-sim',
@@ -238,7 +254,8 @@ export const PORTFOLIO_DATA = {
         'Engineered a client-side portfolio management engine rendering interactive line and candlestick charts to compute dynamic asset allocation, total position valuation, and real-time unrealized/realized P&L calculations.'
       ],
       githubUrl: 'https://github.com/NotSaM7/stock_sim',
-      icon: 'Gamepad2'
+      icon: 'Gamepad2',
+      showInResume: false
     }
   ] as ProjectItem[]
 };

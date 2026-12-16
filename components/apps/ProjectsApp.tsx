@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '@/lib/fileSystem';
-import { ExternalLink, Github, TrendingUp, Gamepad2, MessageSquare } from 'lucide-react';
+import { ExternalLink, Github, TrendingUp, Gamepad2, MessageSquare, Car } from 'lucide-react';
 
 export const ProjectsApp: React.FC = () => {
   const { projects } = PORTFOLIO_DATA;
@@ -16,6 +16,8 @@ export const ProjectsApp: React.FC = () => {
         return <Gamepad2 className="w-5 h-5 text-purple-400" />;
       case 'MessageSquare':
         return <MessageSquare className="w-5 h-5 text-emerald-400" />;
+      case 'Car':
+        return <Car className="w-5 h-5 text-amber-400" />;
       default:
         return <TrendingUp className="w-5 h-5 text-sky-400" />;
     }
